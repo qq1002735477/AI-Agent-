@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Agent Learning Platform 前端示例</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius-lg: 14px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1d2445 0, #050816 45%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .app {
+      display: flex;
+      flex: 1;
+      max-width: 1320px;
+      margin: 20px auto;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sidebar {
+      width: 240px;
+      background: radial-gradient(circle at top, #111827 0, #020617 60%);
+      border-right: 1px solid var(--border);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #4f46e5, #06b6d4, #a855f7, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(79, 70, 229, 0.7);
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 12px 4px 6px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav button {
+      all: unset;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav button span.icon {
+      width: 18px;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .nav button.active {
+      background: linear-gradient(135deg, var(--accent-soft), rgba(37, 99, 235, 0.22));
+      color: #e5e7ff;
+      transform: translateY(-1px);
+    }
+
+    .nav button:hover:not(.active) {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7ff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+      padding-top: 10px;
+    }
+
+    .sidebar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 10px;
+      margin-bottom: 6px;
+      color: #e5e7ff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px 18px 18px;
+      gap: 14px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(129, 140, 248, 0.12), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.98), #020617);
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .main-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      background: rgba(5, 46, 22, 0.9);
+      color: #bbf7d0;
+      border: 1px solid rgba(22, 163, 74, 0.6);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.25), transparent 60%), var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .panel-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      border-radius: 9px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      padding: 6px 8px;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(129, 140, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+      max-height: 180px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      color: white;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.55);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .list {
+      flex: 1;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      padding: 6px 6px 4px;
+      font-size: 12px;
+    }
+
+    .list-item {
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .list-item + .list-item {
+      margin-top: 4px;
+    }
+
+    .list-item:hover {
+      background: rgba(31, 41, 55, 0.9);
+      border-color: rgba(75, 85, 99, 0.9);
+    }
+
+    .list-item.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.32), rgba(37, 99, 235, 0.36));
+      border-color: rgba(129, 140, 248, 0.9);
+    }
+
+    .list-item-title {
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .list-item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #c7d2fe;
+      background: rgba(17, 24, 39, 0.8);
+    }
+
+    .badge-outline {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .chat {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      min-height: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 8px 8px 6px;
+      overflow: auto;
+      background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.18), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 60%),
+        #020617;
+      font-size: 13px;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 7px 9px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .msg-user {
+      margin-left: auto;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      border-bottom-right-radius: 2px;
+    }
+
+    .msg-assistant {
+      margin-right: auto;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      border-bottom-left-radius: 2px;
+    }
+
+    .msg-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chat-input-row textarea {
+      min-height: 40px;
+      max-height: 90px;
+    }
+
+    .log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      background: #020617;
+      border-radius: 8px;
+      padding: 6px 7px;
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      color: #e5e7eb;
+      height: 120px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 4px 0 2px;
+    }
+
+    .label-inline {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 8px;
+    }
+
+    .mt-4 {
+      margin-top: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        flex-direction: column;
+        margin: 10px;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .sidebar-footer {
+        display: none;
+      }
+
+      .content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="logo">
+          <div class="logo-icon">A</div>
+          <div>
+            <div class="logo-text-title">AI Agent Studio</div>
+            <div class="logo-text-sub">FastAPI · Doubao</div>
+          </div>
+        </div>
+        <div class="sidebar-badge">
+          <span style="width:7px;height:7px;border-radius:999px;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,0.9);"></span>
+          后端已连接
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-title">核心功能</div>
+        <div class="nav" id="nav-main">
+          <button data-view="chat" class="active">
+            <span class="icon">💬</span>
+            <span>对话（Agent & Session）</span>
+          </button>
+          <button data-view="memory">
+            <span class="icon">🧠</span>
+            <span>记忆（Memories）</span>
+          </button>
+          <button data-view="workflow">
+            <span class="icon">🪄</span>
+            <span>工作流 & 规划</span>
+          </button>
+          <button data-view="code">
+            <span class="icon">💻</span>
+            <span>代码执行</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-title">管理</div>
+        <div class="nav">
+          <button data-view="templates">
+            <span class="icon">📄</span>
+            <span>提示模板</span>
+          </button>
+          <button data-view="plugins">
+            <span class="icon">🧩</span>
+            <span>插件</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="label-inline">当前后端</div>
+        <div style="font-size:11px;">http://localhost:8000</div>
+        <div style="margin-top:4px;font-size:11px;color:var(--text-muted);">
+          这个前端是纯静态 HTML + JS 示例，方便你本机快速体验整套 API。
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <div class="main-title" id="view-title">对话控制台</div>
+          <div class="tagline" id="view-subtitle">创建 Agent、会话并与豆包模型聊天。</div>
+        </div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">后端在线</span>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- 左侧主面板：根据视图切换 -->
+        <div class="panel" id="panel-left">
+          <!-- Chat / Agent / Session 管理视图 -->
+          <div id="view-chat" class="view">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Agent & Session 管理</div>
+                <div class="panel-subtitle">先创建 Agent，再基于 Agent 创建会话并开始聊天。</div>
+              </div>
+              <span class="pill">Step 1 · 配置</span>
+            </div>
+
+            <div class="two-cols">
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">Agents</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>名称</label>
+                    <input id="agent-name" type="text" placeholder="例如：豆包助手" />
+                  </div>
+                  <div class="field">
+                    <label>温度</label>
+                    <input id="agent-temp" type="number" step="0.1" value="0.7" />
+                  </div>
+                  <div class="field" style="grid-column:1 / -1;">
+                    <label>系统提示词（System Prompt）</label>
+                    <textarea id="agent-system" placeholder="你是一个有耐心的中文 AI 助手，回答要简洁清晰。"></textarea>
+                  </div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-sm" id="btn-create-agent">创建 Agent</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-refresh-agents">刷新列表</button>
+                </div>
+                <div class="list" id="agent-list"></div>
+              </div>
+
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">Sessions</div>
+                <div class="field">
+                  <label>当前 Agent ID（自动填充）</label>
+                  <input id="current-agent-id" type="text" readonly />
+                </div>
+                <div class="btn-group mt-4">
+                  <button class="btn btn-sm" id="btn-create-session">基于当前 Agent 创建会话</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-refresh-sessions">刷新会话列表</button>
+                </div>
+                <div class="list" id="session-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Memory 视图 -->
+          <div id="view-memory" class="view" style="display:none;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">会话记忆系统</div>
+                <div class="panel-subtitle">查看 / 添加指定会话的短期或长期记忆。</div>
+              </div>
+              <span class="pill">Memories</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Session ID</label>
+                <input id="mem-session-id" type="text" placeholder="可从聊天面板复制" />
+              </div>
+              <div class="field">
+                <label>记忆类型</label>
+                <select id="mem-type">
+                  <option value="">全部</option>
+                  <option value="short_term">short_term</option>
+                  <option value="long_term">long_term</option>
+                  <option value="episodic">episodic</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm" id="btn-load-memories">加载记忆</button>
+            </div>
+            <div class="two-cols mt-4">
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">现有记忆</div>
+                <div class="list" id="memory-list"></div>
+              </div>
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">新增记忆</div>
+                <div class="field">
+                  <label>内容</label>
+                  <textarea id="mem-content" placeholder="例如：用户喜欢 Python & FastAPI"></textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>类型</label>
+                    <select id="mem-new-type">
+                      <option value="episodic">episodic</option>
+                      <option value="short_term">short_term</option>
+                      <option value="long_term">long_term</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>重要性 (0~1)</label>
+                    <input id="mem-importance" type="number" step="0.1" value="0.8" />
+                  </div>
+                </div>
+                <button class="btn btn-sm mt-4" id="btn-add-memory">添加记忆</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow & Planning 视图 -->
+          <div id="view-workflow" class="view" style="display:none;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">工作流 & 规划</div>
+                <div class="panel-subtitle">演示创建工作流、执行任务规划等高级能力。</div>
+              </div>
+              <span class="pill">Workflows · Planning</span>
+            </div>
+            <div class="two-cols">
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">创建工作流</div>
+                <div class="field">
+                  <label>工作流名称</label>
+                  <input id="wf-name" type="text" placeholder="例如：数据分析 Demo" />
+                </div>
+                <div class="field">
+                  <label>描述</label>
+                  <textarea id="wf-desc" placeholder="一句话说明这个工作流要做什么。"></textarea>
+                </div>
+                <div class="field">
+                  <label>输入数据</label>
+                  <textarea id="wf-input" placeholder="例如：分析这些数据: [1,2,3,4]"></textarea>
+                </div>
+                <button class="btn btn-sm mt-4" id="btn-create-exec-workflow">创建并执行工作流</button>
+                <div class="log-title">执行结果</div>
+                <div class="log" id="wf-log"></div>
+              </div>
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">任务规划 / 反思</div>
+                <div class="field">
+                  <label>任务描述</label>
+                  <textarea id="plan-task" placeholder="例如：开发一个简单的待办事项 Web 应用。"></textarea>
+                </div>
+                <button class="btn btn-sm mt-4" id="btn-create-plan">创建执行计划</button>
+                <button class="btn btn-secondary btn-sm mt-4" id="btn-run-plan">执行最近的计划</button>
+                <div class="log-title">规划 / 反思输出</div>
+                <div class="log" id="plan-log"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code execution 视图 -->
+          <div id="view-code" class="view" style="display:none;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">沙箱代码执行</div>
+                <div class="panel-subtitle">通过后端 /api/code/execute 在隔离环境中运行示例代码。</div>
+              </div>
+              <span class="pill">Code · Tools</span>
+            </div>
+            <div class="two-cols">
+              <div>
+                <div class="field">
+                  <label>Python 代码</label>
+                  <textarea id="code-input">print("Hello from code interpreter")&#10;result = 2 + 2&#10;print("2 + 2 =", result)</textarea>
+                </div>
+                <button class="btn btn-sm mt-4" id="btn-run-code">执行代码</button>
+              </div>
+              <div>
+                <div class="log-title">执行结果</div>
+                <div class="log" id="code-log"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Templates 视图 -->
+          <div id="view-templates" class="view" style="display:none;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">提示词模板</div>
+                <div class="panel-subtitle">创建 / 列出 / 渲染可复用的 Prompt 模板。</div>
+              </div>
+              <span class="pill">Prompt Templates</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>模板名称</label>
+                <input id="tpl-name" type="text" placeholder="greeting" />
+              </div>
+              <div class="field">
+                <label>描述</label>
+                <input id="tpl-desc" type="text" placeholder="问候模板" />
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label>模板内容</label>
+                <textarea id="tpl-template">你好，{{name}}！欢迎使用 {{product}}。</textarea>
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label>变量 JSON</label>
+                <textarea id="tpl-vars">{"name": "张三", "product": "AI Agent 平台"}</textarea>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm" id="btn-create-template">创建模板</button>
+              <button class="btn btn-secondary btn-sm" id="btn-list-templates">刷新模板列表</button>
+              <button class="btn btn-secondary btn-sm" id="btn-render-template">渲染模板</button>
+            </div>
+            <div class="two-cols mt-4">
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">模板列表</div>
+                <div class="list" id="tpl-list"></div>
+              </div>
+              <div>
+                <div class="panel-subtitle" style="margin-bottom:4px;">渲染结果</div>
+                <div class="log" id="tpl-log"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plugins 视图 -->
+          <div id="view-plugins" class="view" style="display:none;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">插件管理</div>
+                <div class="panel-subtitle">列出 / 启用 / 禁用 / 重载平台插件。</div>
+              </div>
+              <span class="pill">Plugins</span>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm" id="btn-list-plugins">刷新插件列表</button>
+            </div>
+            <div class="list" id="plugin-list"></div>
+          </div>
+        </div>
+
+        <!-- 右侧聊天面板（固定） -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">对话 / WebSocket 面板</div>
+              <div class="panel-subtitle">基于当前 Session 与 Agent 聊天，可选择普通请求或流式 SSE。</div>
+            </div>
+            <span class="pill">Step 2 · 对话</span>
+          </div>
+          <div class="chat">
+            <div class="field" style="margin-bottom:6px;">
+              <label>当前 Session ID</label>
+              <input id="chat-session-id" type="text" readonly />
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-row">
+              <textarea id="chat-input" placeholder="向 Agent 提问，例如：帮我用一句话解释这个项目是干什么的。"></textarea>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <button class="btn btn-sm" id="btn-send-message">发送（HTTP）</button>
+                <button class="btn btn-secondary btn-sm" id="btn-send-stream">发送（SSE 流）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:8000";
+
+    const state = {
+      agents: [],
+      sessions: [],
+      currentAgentId: "",
+      currentSessionId: "",
+      lastPlanId: null,
+      lastWorkflowId: null,
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function appendLog(el, text) {
+      el.textContent += (el.textContent ? "\n" : "") + text;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    async function api(path, options = {}) {
+      const url = API_BASE + path;
+      const init = {
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        },
+        ...options,
+      };
+      try {
+        const res = await fetch(url, init);
+        const text = await res.text();
+        let data;
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch {
+          data = { raw: text };
+        }
+        if (!res.ok) {
+          throw new Error(data?.error?.message || res.status + " " + res.statusText);
+        }
+        return data;
+      } catch (err) {
+        console.error("API error", err);
+        alert("请求失败: " + err.message);
+        throw err;
+      }
+    }
+
+    function renderAgents() {
+      const list = $("agent-list");
+      list.innerHTML = "";
+      state.agents.forEach((a) => {
+        const div = document.createElement("div");
+        div.className = "list-item" + (a.id === state.currentAgentId ? " active" : "");
+        div.innerHTML = `
+          <div>
+            <div class="list-item-title">${a.name}</div>
+            <div class="list-item-sub">id: ${a.id}</div>
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <span class="badge-outline badge">v${a.version ?? 1}</span>
+            <button class="btn-secondary btn-sm" data-id="${a.id}">选中</button>
+          </div>
+        `;
+        div.querySelector("button").onclick = () => {
+          state.currentAgentId = a.id;
+          $("current-agent-id").value = a.id;
+          renderAgents();
+        };
+        list.appendChild(div);
+      });
+    }
+
+    function renderSessions() {
+      const list = $("session-list");
+      list.innerHTML = "";
+      state.sessions.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "list-item" + (s.session_id === state.currentSessionId ? " active" : "");
+        div.innerHTML = `
+          <div>
+            <div class="list-item-title">${s.session_id}</div>
+            <div class="list-item-sub">agent: ${s.agent_id}</div>
+          </div>
+          <button class="btn-secondary btn-sm">使用</button>
+        `;
+        div.querySelector("button").onclick = () => {
+          state.currentSessionId = s.session_id;
+          $("chat-session-id").value = s.session_id;
+          renderSessions();
+        };
+        list.appendChild(div);
+      });
+    }
+
+    function addMessage(role, content) {
+      const box = $("chat-messages");
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + (role === "user" ? "msg-user" : "msg-assistant");
+      wrap.innerHTML = `<div class="msg-meta">${role === "user" ? "你" : "Agent"}</div><div>${content}</div>`;
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadAgents() {
+      const data = await api("/api/agents");
+      state.agents = data || [];
+      renderAgents();
+    }
+
+    async function loadSessions() {
+      // 当前后端未提供统一的会话列表接口，这里只渲染前端本页创建/缓存的会话
+      renderSessions();
+    }
+
+    async function createAgent() {
+      const name = $("agent-name").value || "豆包助手";
+      const temperature = parseFloat($("agent-temp").value || "0.7");
+      const system_prompt = $("agent-system").value || "你是一个有帮助的中文 AI 助手。";
+      const body = {
+        name,
+        description: "Created from web console",
+        system_prompt,
+        temperature,
+      };
+      const agent = await api("/api/agents", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      state.currentAgentId = agent.id;
+      $("current-agent-id").value = agent.id;
+      await loadAgents();
+    }
+
+    async function createSession() {
+      if (!state.currentAgentId) {
+        alert("请先在左侧创建或选择一个 Agent");
+        return;
+      }
+      const body = { agent_id: state.currentAgentId };
+      const session = await api("/api/sessions", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      // 兼容后端返回 session_id 或 id
+      const sid = session.session_id || session.id;
+      if (!sid) {
+        alert("创建会话失败：未返回 session_id");
+        return;
+      }
+      state.currentSessionId = sid;
+      state.sessions.push({ session_id: sid, agent_id: session.agent_id || state.currentAgentId, created_at: session.created_at });
+      // 立即更新右侧「当前 Session ID」和会话列表
+      var chatInput = $("chat-session-id");
+      if (chatInput) chatInput.value = sid;
+      renderSessions();
+      alert("会话已创建，可以开始在右侧输入框发消息聊天。");
+    }
+
+    async function sendMessage(stream = false) {
+      const msg = $("chat-input").value.trim();
+      if (!msg) return;
+      if (!state.currentSessionId) {
+        alert("请先创建 / 选择一个 Session");
+        return;
+      }
+      $("chat-input").value = "";
+      addMessage("user", msg);
+
+      if (!stream) {
+        const data = await api(`/api/sessions/${encodeURIComponent(state.currentSessionId)}/messages`, {
+          method: "POST",
+          body: JSON.stringify({ message: msg }),
+        });
+        addMessage("assistant", data.response || data.content || JSON.stringify(data));
+      } else {
+        addMessage("assistant", "（流式应答开始...）");
+        const url = API_BASE + `/api/sessions/${encodeURIComponent(state.currentSessionId)}/messages/stream`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg }),
+        });
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let assistantChunk = "";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+          for (const part of parts) {
+            if (!part.startsWith("data:")) continue;
+            const payload = part.slice(5).trim();
+            if (!payload) continue;
+            try {
+              const obj = JSON.parse(payload);
+              if (obj.chunk) {
+                assistantChunk += obj.chunk;
+              }
+              if (obj.done) {
+                addMessage("assistant", assistantChunk || "（完成）");
+                assistantChunk = "";
+              }
+            } catch {
+              // ignore
+            }
+          }
+        }
+      }
+    }
+
+    async function loadMemories() {
+      const sid = $("mem-session-id").value.trim();
+      if (!sid) {
+        alert("请填写 Session ID");
+        return;
+      }
+      const type = $("mem-type").value;
+      const params = type ? `?memory_type=${encodeURIComponent(type)}` : "";
+      const data = await api(`/api/sessions/${encodeURIComponent(sid)}/memories${params}`);
+      const list = $("memory-list");
+      list.innerHTML = "";
+      (data.memories || []).forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div>
+            <div class="list-item-title">${m.content}</div>
+            <div class="list-item-sub">${m.memory_type} · importance ${m.importance}</div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    async function addMemory() {
+      const sid = $("mem-session-id").value.trim();
+      if (!sid) {
+        alert("请先填写 Session ID");
+        return;
+      }
+      const content = $("mem-content").value.trim();
+      if (!content) {
+        alert("请填写记忆内容");
+        return;
+      }
+      const memory_type = $("mem-new-type").value;
+      const importance = parseFloat($("mem-importance").value || "0.8");
+      await api(`/api/sessions/${encodeURIComponent(sid)}/memories`, {
+        method: "POST",
+        body: JSON.stringify({ content, memory_type, importance }),
+      });
+      $("mem-content").value = "";
+      await loadMemories();
+    }
+
+    async function createAndExecuteWorkflow() {
+      const name = $("wf-name").value || "示例工作流";
+      const description = $("wf-desc").value || "来自前端控制台的示例工作流";
+      const input_data = $("wf-input").value || "分析这些数据: [1, 2, 3]";
+      const body = {
+        name,
+        description,
+        nodes: [
+          {
+            id: "node-1",
+            type: "agent",
+            config: { agent_id: state.currentAgentId || "default-agent" },
+            next_nodes: ["node-2"],
+          },
+          {
+            id: "node-2",
+            type: "tool",
+            config: {
+              tool_name: "code_interpreter",
+              parameters: {},
+            },
+            next_nodes: [],
+          },
+        ],
+        start_node: "node-1",
+      };
+      const wf = await api("/api/workflows", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      state.lastWorkflowId = wf.id;
+      appendLog($("wf-log"), "工作流已创建: " + wf.id);
+      const exec = await api(`/api/workflows/${encodeURIComponent(wf.id)}/execute`, {
+        method: "POST",
+        body: JSON.stringify({ input_data }),
+      });
+      appendLog($("wf-log"), "执行完成: " + JSON.stringify(exec, null, 2));
+    }
+
+    async function createPlan() {
+      const task = $("plan-task").value || "开发一个简单的待办事项应用。";
+      const plan = await api("/api/planning/create", {
+        method: "POST",
+        body: JSON.stringify({ task }),
+      });
+      state.lastPlanId = plan.plan_id;
+      appendLog($("plan-log"), "计划已创建: " + plan.plan_id + "\n" + JSON.stringify(plan, null, 2));
+    }
+
+    async function runPlan() {
+      if (!state.lastPlanId) {
+        alert("请先创建一个计划");
+        return;
+      }
+      const exec = await api(`/api/planning/${encodeURIComponent(state.lastPlanId)}/execute`, {
+        method: "POST",
+      });
+      appendLog($("plan-log"), "执行状态: " + JSON.stringify(exec, null, 2));
+    }
+
+    async function runCode() {
+      const code = $("code-input").value;
+      const result = await api("/api/code/execute", {
+        method: "POST",
+        body: JSON.stringify({ code }),
+      });
+      appendLog($("code-log"), JSON.stringify(result, null, 2));
+    }
+
+    async function createTemplate() {
+      const name = $("tpl-name").value || "greeting";
+      const description = $("tpl-desc").value || "问候模板";
+      const template = $("tpl-template").value;
+      const variables = Object.keys(JSON.parse($("tpl-vars").value || "{}"));
+      await api("/api/templates", {
+        method: "POST",
+        body: JSON.stringify({ name, description, template, variables }),
+      });
+      await listTemplates();
+    }
+
+    async function listTemplates() {
+      const data = await api("/api/templates");
+      const list = $("tpl-list");
+      list.innerHTML = "";
+      (data || []).forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div>
+            <div class="list-item-title">${t.name}</div>
+            <div class="list-item-sub">${t.description || ""}</div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    async function renderTemplate() {
+      const name = $("tpl-name").value || "greeting";
+      let vars;
+      try {
+        vars = JSON.parse($("tpl-vars").value || "{}");
+      } catch {
+        alert("变量 JSON 解析失败");
+        return;
+      }
+      const data = await api(`/api/templates/${encodeURIComponent(name)}/render`, {
+        method: "POST",
+        body: JSON.stringify({ variables: vars }),
+      });
+      $("tpl-log").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function listPlugins() {
+      const data = await api("/api/plugins");
+      const list = $("plugin-list");
+      list.innerHTML = "";
+      (data.plugins || []).forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div>
+            <div class="list-item-title">${p.name} <span class="list-item-sub">v${p.version}</span></div>
+            <div class="list-item-sub">${p.description || ""}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <span class="badge ${p.enabled ? "" : "badge-outline"}">${p.enabled ? "启用中" : "未启用"}</span>
+            <button class="btn-secondary btn-sm" data-action="toggle">${p.enabled ? "禁用" : "启用"}</button>
+            <button class="btn-secondary btn-sm" data-action="reload">重载</button>
+          </div>
+        `;
+        div.querySelectorAll("button").forEach((btn) => {
+          btn.onclick = async () => {
+            const action = btn.dataset.action;
+            if (action === "toggle") {
+              const path = p.enabled ? `/api/plugins/${encodeURIComponent(p.name)}/disable`
+                                     : `/api/plugins/${encodeURIComponent(p.name)}/enable`;
+              await api(path, { method: "POST" });
+            } else {
+              await api(`/api/plugins/${encodeURIComponent(p.name)}/reload`, { method: "POST" });
+            }
+            await listPlugins();
+          };
+        });
+        list.appendChild(div);
+      });
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach((el) => {
+        el.style.display = el.id === "view-" + view ? "" : "none";
+      });
+      document.querySelectorAll("#nav-main button, .sidebar .nav button").forEach((btn) => {
+        if (btn.dataset.view === view) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      const titles = {
+        chat: ["对话控制台", "创建 Agent / Session 并与豆包模型聊天。"],
+        memory: ["记忆系统", "围绕指定会话管理短期 / 长期 / 情景记忆。"],
+        workflow: ["工作流 & 规划", "组合 Agent 与工具，执行多步骤任务。"],
+        code: ["代码执行沙箱", "在后端安全环境中运行 Python 代码。"],
+        templates: ["提示词模板管理", "为常用任务创建可复用的 Prompt 模板。"],
+        plugins: ["插件管理", "查看与控制后端插件状态。"],
+      };
+      const t = titles[view];
+      if (t) {
+        $("view-title").textContent = t[0];
+        $("view-subtitle").textContent = t[1];
+      }
+    }
+
+    function initNav() {
+      document.querySelectorAll(".sidebar .nav button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = btn.dataset.view;
+          switchView(v);
+        });
+      });
+    }
+
+    function initEvents() {
+      $("btn-create-agent").onclick = createAgent;
+      $("btn-refresh-agents").onclick = loadAgents;
+      $("btn-create-session").onclick = createSession;
+      $("btn-refresh-sessions").onclick = loadSessions;
+      $("btn-send-message").onclick = () => sendMessage(false);
+      $("btn-send-stream").onclick = () => sendMessage(true);
+
+      $("btn-load-memories").onclick = loadMemories;
+      $("btn-add-memory").onclick = addMemory;
+
+      $("btn-create-exec-workflow").onclick = createAndExecuteWorkflow;
+      $("btn-create-plan").onclick = createPlan;
+      $("btn-run-plan").onclick = runPlan;
+
+      $("btn-run-code").onclick = runCode;
+
+      $("btn-create-template").onclick = createTemplate;
+      $("btn-list-templates").onclick = listTemplates;
+      $("btn-render-template").onclick = renderTemplate;
+
+      $("btn-list-plugins").onclick = listPlugins;
+
+      $("chat-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage(false);
+        }
+      });
+    }
+
+    async function init() {
+      initNav();
+      initEvents();
+      try {
+        const health = await api("/health");
+        if (health.status !== "healthy") {
+          $("status-text").textContent = "后端在线 · 数据库不可用";
+        }
+      } catch {
+        $("status-text").textContent = "后端连接异常";
+      }
+      await loadAgents();
+      await loadSessions();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agent 学习平台</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

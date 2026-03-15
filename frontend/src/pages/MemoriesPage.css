@@ -1,0 +1,84 @@
+.memories-page {
+  padding: 2rem;
+}
+
+.memories-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.memories-controls input,
+.memories-controls select {
+  flex: 1;
+}
+
+.search-box {
+  margin-bottom: 1.5rem;
+}
+
+.search-box input {
+  width: 100%;
+}
+
+.memories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.memory-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.memory-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.memory-type {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.memory-type.short_term {
+  background-color: #3498db;
+  color: white;
+}
+
+.memory-type.long_term {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.memory-type.episodic {
+  background-color: #9b59b6;
+  color: white;
+}
+
+.memory-importance {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.memory-content {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.memory-time {
+  font-size: 0.85rem;
+  color: #95a5a6;
+}
+
+.no-data {
+  text-align: center;
+  padding: 3rem;
+  color: #7f8c8d;
+}

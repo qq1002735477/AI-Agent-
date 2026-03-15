@@ -1,0 +1,60 @@
+.plugins-page {
+  padding: 2rem;
+}
+
+.plugins-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.plugin-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.plugin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.plugin-header h3 {
+  margin: 0;
+}
+
+.plugin-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.plugin-status.enabled {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.plugin-status.disabled {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.plugin-version {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  margin-bottom: 0.5rem;
+}
+
+.plugin-description {
+  color: #7f8c8d;
+  margin-bottom: 1rem;
+}
+
+.plugin-actions {
+  display: flex;
+  gap: 0.5rem;
+}

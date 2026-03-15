@@ -1,0 +1,132 @@
+# AI Agent Learning Platform - Production Configuration
+
+# Database Configuration
+database:
+  # Supported: sqlite, mysql, postgresql
+  # SQLite: sqlite:///./data/ai_agent_platform.db
+  # MySQL: mysql+pymysql://user:pass@host:3306/dbname
+  # PostgreSQL: postgresql://user:pass@host:5432/dbname
+  url: postgresql://aiagent:aiagent123@postgres:5432/ai_agent_platform
+  pool_size: 20
+  max_overflow: 10
+  pool_timeout: 30
+  pool_recycle: 3600
+
+# LLM Configuration
+llm:
+  api_base: https://api.openai.com/v1
+  api_key: ${OPENAI_API_KEY}
+  model_name: gpt-3.5-turbo
+  temperature: 0.7
+  max_tokens: 2000
+  timeout: 60
+  max_retries: 3
+  retry_delay: 2
+
+# Vector Store Configuration
+vector_store:
+  type: chroma
+  host: chroma
+  port: 8000
+  persist_directory: /app/data/chroma
+  collection_name: ai_agent_memories
+
+# Code Interpreter Configuration
+code_interpreter:
+  enabled: true
+  docker_image: python:3.10-slim
+  timeout: 30
+  memory_limit: 512m
+  cpu_limit: 1.0
+  network_disabled: true
+  allowed_packages:
+    - numpy
+    - pandas
+    - matplotlib
+    - seaborn
+
+# Memory System Configuration
+memory:
+  short_term_capacity: 10
+  long_term_capacity: 1000
+  importance_threshold: 0.5
+  cleanup_interval: 3600  # seconds
+
+# Session Configuration
+session:
+  timeout: 1800  # 30 minutes
+  cleanup_interval: 300  # 5 minutes
+  max_sessions_per_user: 10
+
+# Tool Configuration
+tools:
+  execution_timeout: 30
+  max_concurrent_executions: 5
+
+# Plugin Configuration
+plugins:
+  directory: /app/plugins
+  auto_load: true
+  hot_reload: false  # Disable in production
+  load_timeout: 10
+
+# Collaboration Configuration
+collaboration:
+  timeout: 300  # 5 minutes
+  max_agents: 10
+  message_queue_size: 100
+
+# Planning Configuration
+planning:
+  max_subtasks: 20
+  execution_timeout: 600  # 10 minutes
+
+# Reflection Configuration
+reflection:
+  enabled: true
+  min_success_score: 0.6
+
+# Logging Configuration
+logging:
+  level: INFO
+  format: json
+  file: /app/logs/app.log
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  console_output: true
+
+# API Configuration
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+  cors_origins:
+    - http://localhost:3000
+    - http://frontend:80
+  cors_allow_credentials: true
+  cors_allow_methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  cors_allow_headers:
+    - "*"
+
+# Security Configuration
+security:
+  secret_key: ${SECRET_KEY}
+  algorithm: HS256
+  access_token_expire_minutes: 30
+
+# Monitoring Configuration
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 30
+
+# Rate Limiting
+rate_limiting:
+  enabled: true
+  requests_per_minute: 60
+  burst_size: 10

@@ -1,0 +1,13 @@
+.agent-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.agent-selector label {
+  font-weight: bold;
+}
+
+.agent-selector select {
+  min-width: 200px;
+}

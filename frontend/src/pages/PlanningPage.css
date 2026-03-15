@@ -1,0 +1,107 @@
+.planning-page {
+  padding: 2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tabs button {
+  padding: 0.75rem 1.5rem;
+  background-color: white;
+  color: #2c3e50;
+  border: 2px solid #3498db;
+}
+
+.tabs button.active {
+  background-color: #3498db;
+  color: white;
+}
+
+.create-plan {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.create-plan textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.plans-list,
+.reflections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.plan-card,
+.reflection-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.plan-card h3,
+.reflection-card h3 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.plan-status {
+  color: #7f8c8d;
+  margin-bottom: 1rem;
+}
+
+.subtasks {
+  margin: 1rem 0;
+}
+
+.subtasks h4 {
+  margin-bottom: 0.5rem;
+  color: #34495e;
+}
+
+.subtask {
+  padding: 0.5rem;
+  background-color: #ecf0f1;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.reflection-score {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2ecc71;
+  margin-bottom: 1rem;
+}
+
+.reflection-section-content {
+  margin: 1rem 0;
+}
+
+.reflection-section-content h4 {
+  margin-bottom: 0.5rem;
+  color: #34495e;
+}
+
+.reflection-section-content ul {
+  margin-left: 1.5rem;
+}
+
+.reflection-section-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.reflection-time {
+  font-size: 0.85rem;
+  color: #95a5a6;
+  margin-top: 1rem;
+}

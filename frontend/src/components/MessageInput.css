@@ -1,0 +1,17 @@
+.message-input {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-top: 1px solid #e0e0e0;
+  background-color: white;
+}
+
+.message-input textarea {
+  flex: 1;
+  resize: none;
+  font-family: inherit;
+}
+
+.message-input button {
+  align-self: flex-end;
+}
